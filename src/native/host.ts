@@ -24,8 +24,14 @@ const experiments = [
 ];
 
 export class MissingPhoenixHostExperimentError extends Error {
-    constructor() {
-        super(`Missing Phoenix host experiment ${experiments.join(" or ")}.`);
+    constructor(message = `Missing Phoenix host experiment ${experiments.join(" or ")}.`) {
+        super(message);
+    }
+}
+
+export class MissingPhoenixHostTableError extends MissingPhoenixHostExperimentError {
+    constructor(experiment: string) {
+        super(`Missing Phoenix host table for experiment ${experiment}.`);
     }
 }
 
@@ -99,7 +105,7 @@ function experimentSlots(
     }
 
     if (!slots.size) {
-        throw new Error(`Missing Phoenix host table for experiment ${experiment}.`);
+        throw new MissingPhoenixHostTableError(experiment);
     }
 
     // Experiment definitions may place slice fields (such as treatment values) before the name slice.
