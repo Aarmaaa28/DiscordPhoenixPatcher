@@ -11,7 +11,17 @@ type Elf = Pick<ReturnType<typeof readElf>, "is64Bit" | "dataSegments" | "reloca
 
 // The gate moved from a shared experiment to a platform-specific one in 2.0.101024,
 // so every experiment present in the host is patched.
-const experiments = ["2026-11-phoenix-app-access", "2026-12-phoenix-app-access-desktop"];
+const experiments = [
+    "2026-11-phoenix-app-access",
+    "2026-12-phoenix-app-access",
+    "2026-12-phoenix-app-access-desktop",
+    "2027-01-phoenix-app-access",
+    "2027-01-phoenix-app-access-desktop",
+    "2027-02-phoenix-app-access",
+    "2027-02-phoenix-app-access-desktop",
+    "2027-03-phoenix-app-access",
+    "2027-03-phoenix-app-access-desktop"
+];
 
 export class MissingPhoenixHostExperimentError extends Error {
     constructor() {
